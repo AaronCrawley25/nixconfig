@@ -79,6 +79,19 @@
             };
           };
         };
+
+        xdg.desktopEntries = {
+          qt5ct = {
+            name = "Qt5 Settings";
+            exec = "qt5ct";
+            noDisplay = true;
+          };
+          qt6ct = {
+            name = "Qt6 Settings";
+            exec = "qt6ct";
+            noDisplay = true;
+          };
+        };
       };
 
     };
