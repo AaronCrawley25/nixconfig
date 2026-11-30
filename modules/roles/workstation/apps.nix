@@ -33,6 +33,8 @@
         automatic-timezoned.enable = true;
       };
 
+      systemd.services.NetworkManager-wait-online.enable = false;
+
       home = {
         programs.discord = {
           enable = true;
