@@ -19,6 +19,7 @@
         10250 # metrics
 
         2381 # etcd metrics
+        10249 # kube-proxy metrics
         10257 # kube-controller-manager metrics
         10259 # kube-scheduler metrics
 
