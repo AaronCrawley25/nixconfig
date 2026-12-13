@@ -9,6 +9,10 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+        extraPackages = with pkgs; [
+          python3
+          imagemagick
+        ];
 
         settings = {
           theme = {
