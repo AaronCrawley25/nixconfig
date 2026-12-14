@@ -16,7 +16,6 @@
         "--etcd-expose-metrics"
         "--kube-controller-manager-arg=\"bind-address=0.0.0.0\""
         "--kube-scheduler-arg=\"bind-address=0.0.0.0\""
-        "--kube-proxy-arg=\"metrics-bind-address=0.0.0.0\""
       ];
     };
   };
