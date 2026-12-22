@@ -73,6 +73,9 @@
       home.home.packages = [
         plastik
         icy-mist
+      ];
+
+      fonts.packages = [
         shin-go
       ];
 
