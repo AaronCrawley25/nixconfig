@@ -108,6 +108,7 @@
           theme = "breeze-light";
           colorScheme = "Plastik";
           iconTheme = "icy-mist";
+          cursor.theme = "Wii";
           windowDecorations = {
             library = "org.kde.kwin.aurorae";
             theme = "kwin4_decoration_qml_plastik";
