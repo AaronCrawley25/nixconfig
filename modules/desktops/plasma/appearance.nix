@@ -86,7 +86,7 @@
           runHook preInstall
 
           mkdir -p $out/share/icons/
-          cp -r Linux $out/share/icons/
+          cp -r Linux/Wii $out/share/icons/
 
           runHook postInstall
         '';
@@ -105,7 +105,7 @@
 
       home.programs.plasma = {
         workspace = {
-          lookAndFeel = "org.kde.breeze.desktop";
+          theme = "breeze-light";
           colorScheme = "Plastik";
           iconTheme = "icy-mist";
           windowDecorations = {
