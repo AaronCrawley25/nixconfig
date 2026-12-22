@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.nixosModules.niri =
+  flake.nixosModules.plasma =
     { pkgs, lib, ... }:
     let
       plastik = pkgs.stdenvNoCC.mkDerivation {
