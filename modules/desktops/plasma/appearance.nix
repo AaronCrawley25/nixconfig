@@ -70,7 +70,7 @@
       };
     in
     {
-      home.home.packages = [
+      environment.systemPackages = [
         plastik
         icy-mist
       ];
