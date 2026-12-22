@@ -107,8 +107,11 @@
         workspace = {
           lookAndFeel = "org.kde.breeze.desktop";
           colorScheme = "Plastik";
-          windowDecorations.theme = "kwin4_decoration_qml_plastik";
           iconTheme = "icy-mist";
+          windowDecorations = {
+            library = "org.kde.kwin.aurorae";
+            theme = "kwin4_decoration_qml_plastik";
+          };
         };
 
         fonts = {
