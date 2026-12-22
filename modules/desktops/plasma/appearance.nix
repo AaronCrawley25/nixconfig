@@ -68,11 +68,35 @@
           runHook postInstall
         '';
       };
+      wii-cursor = pkgs.stdenvNoCC.mkDerivation {
+        pname = "wii-cursor";
+        version = "2026.7.11";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "Pigamer37";
+          repo = "Wii-Cursors";
+          rev = "9c480dcc578c6d179ec9954bda4e9b0b42911690";
+          hash = "sha256-9JSxbfkeWQEYiPvKVxCt/lSXm3AOzcG4nLFNvBUJPDU=";
+        };
+
+        dontBuild = true;
+        dontFixup = true;
+
+        installPhase = ''
+          runHook preInstall
+
+          mkdir -p $out/share/icons/
+          cp -r Linux $out/share/icons/
+
+          runHook postInstall
+        '';
+      };
     in
     {
       environment.systemPackages = [
         plastik
         icy-mist
+        wii-cursor
       ];
 
       fonts.packages = [
@@ -81,33 +105,36 @@
 
       home.programs.plasma = {
         workspace = {
-          lookAndFeel = "org.kde.breezedark.desktop";
+          lookAndFeel = "org.kde.breeze.desktop";
+          colorScheme = "Plastik";
+          windowDecorations.theme = "kwin4_decoration_qml_plastik";
+          iconTheme = "icy-mist";
         };
 
         fonts = {
           general = {
-            family = "CaskaydiaCove NF";
-            pointSize = 10;
+            family = "A-OTF Shin Go Pro";
+            pointSize = 9;
           };
           fixedWidth = {
             family = "CaskaydiaCove NFM";
             pointSize = 10;
           };
           small = {
-            family = "CaskaydiaCove NF";
+            family = "A-OTF Shin Go Pro";
             pointSize = 8;
           };
           toolbar = {
-            family = "CaskaydiaCove NF";
-            pointSize = 10;
+            family = "A-OTF Shin Go Pro";
+            pointSize = 9;
           };
           menu = {
-            family = "CaskaydiaCove NF";
-            pointSize = 10;
+            family = "A-OTF Shin Go Pro";
+            pointSize = 9;
           };
           windowTitle = {
-            family = "CaskaydiaCove NF";
-            pointSize = 10;
+            family = "A-OTF Shin Go Pro";
+            pointSize = 9;
           };
         };
       };
