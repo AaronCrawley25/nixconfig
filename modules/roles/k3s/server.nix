@@ -10,7 +10,7 @@
       disable = [
         "servicelb"
         "traefik"
-        "local-storage"
+        # "local-storage"
       ];
 
       extraFlags = [
