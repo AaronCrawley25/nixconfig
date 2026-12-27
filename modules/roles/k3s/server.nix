@@ -33,10 +33,6 @@
         "--kube-controller-manager-arg 'node-monitor-grace-period=60s'"
         "--kube-controller-manager-arg 'concurrent-deployment-syncs=2'"
         "--kube-controller-manager-arg 'concurrent-replicaset-syncs=2'"
-        "--kubelet-arg 'system-reserved=cpu=500m,memory=512Mi'"
-        "--kubelet-arg 'kube-reserved=cpu=500m,memory=512Mi'"
-        "--kubelet-arg 'eviction-hard=memory.available<300Mi'"
-        "--kubelet-arg 'max-pods=30'"
       ];
     };
   };

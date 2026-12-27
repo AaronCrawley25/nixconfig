@@ -8,7 +8,7 @@
     modules = [
       self.nixosModules.bootRegular
       self.nixosModules.server
-      self.nixosModules.k3s-agent
+      self.nixosModules.k3s-server
     ];
   };
 }
