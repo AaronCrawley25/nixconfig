@@ -48,6 +48,9 @@
 
           LC_ALL=C find $out/share/icons/icy-mist -mindepth 1 -depth -name '*[!!-~]*' -print -exec rm -rf {} +
 
+          # Copy some icons to cover KDE icons
+          cp $out/share/icons/icy-mist/apps/scalable/dde-file-manager.svg $out/share/icons/icy-mist/apps/scalable/org.kde.dolphin.svg
+
           runHook postInstall
         '';
       };
@@ -91,12 +94,38 @@
           runHook postInstall
         '';
       };
+      deepin-icons = pkgs.stdenvNoCC.mkDerivation {
+        pname = "deepin-bloom-icon-theme";
+        version = "2026.12.10";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "linuxdeepin";
+          repo = "deepin-icon-theme";
+          rev = "6a7e74e0464feee41a6b56f02c58268406fb4f54";
+          hash = "sha256-rbTHYrl4CVUUJdby8WBl6Xmsp3UvJn4znNtidsyGBfY=";
+        };
+
+        dontBuild = true;
+        dontFixup = true;
+
+        installPhase = ''
+          runHook preInstall
+
+          mkdir -p $out/share/icons
+          cp -r bloom bloom-dark bloom-classic bloom-classic-dark $out/share/icons/
+
+          runHook postInstall
+        '';
+      };
     in
     {
       environment.systemPackages = [
         plastik
         icy-mist
         wii-cursor
+        deepin-icons
+        pkgs.adwaita-icon-theme
+        pkgs.papirus-icon-theme
       ];
 
       fonts.packages = [
