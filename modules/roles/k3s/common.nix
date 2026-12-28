@@ -31,12 +31,16 @@
         443 # https lb
         53 # dns lb
         853 # dot lb
+
+        7946 # metallb memberlist
       ];
 
       networking.firewall.allowedUDPPorts = [
         8472 # flannel
         51820 # flannel
         51821 # flannel
+
+        7946 # metallb memberlist
       ];
 
       environment.systemPackages = with pkgs; [
