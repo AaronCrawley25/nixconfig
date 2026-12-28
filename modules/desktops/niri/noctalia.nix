@@ -36,6 +36,7 @@
               enable_community_templates = true;
               community_ids = [
                 "papirus-icons"
+                "yazi"
               ];
             };
           };
@@ -49,6 +50,7 @@
 
             launcher = {
               compact = true;
+              default_view = "all";
 
               dmenu.entry.ssh = {
                 command = ''
@@ -218,7 +220,15 @@
         };
       };
 
-      programs.kitty.extraConfig = "include themes/noctalia.conf";
+      programs = {
+        kitty.extraConfig = "include themes/noctalia.conf";
+        yazi.theme = {
+          flavor = {
+            dark = "noctalia";
+            light = "noctalia";
+          };
+        };
+      };
     };
   };
 }

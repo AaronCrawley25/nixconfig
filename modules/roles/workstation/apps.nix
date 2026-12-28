@@ -40,6 +40,8 @@
           enable = true;
           settings.SKIP_HOST_UPDATE = true;
         };
+
+        programs.yazi.enable = true;
       };
     };
 }
