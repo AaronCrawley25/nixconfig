@@ -230,5 +230,16 @@
         };
       };
     };
+
+    environment.sessionVariables = {
+      GUM_CHOOSE_CURSOR_FOREGROUND = "5";
+      GUM_CHOOSE_SELECTED_FOREGROUND = "13";
+      GUM_CHOOSE_HEADER_FOREGROUND = "4";
+
+      GUM_CONFIRM_PROMPT_FOREGROUND = "6";
+      GUM_CONFIRM_SELECTED_BACKGROUND = "4";
+      GUM_CONFIRM_SELECTED_FOREGROUND = "0";
+      GUM_CONFIRM_UNSELECTED_FOREGROUND = "7";
+    };
   };
 }
