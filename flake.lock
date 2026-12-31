@@ -294,6 +294,7 @@
       "original": {
         "owner": "sophronesis",
         "repo": "nix-framework-fingerprint-led-blink",
+        "rev": "ea69f4c06f7d5d32c9bc0e5b84e8b7db2d86f99c",
         "type": "github"
       }
     },
@@ -359,6 +360,27 @@
         "owner": "nvmd",
         "ref": "sdimage-installer",
         "repo": "nixos-images",
+        "type": "github"
+      }
+    },
+    "nixos-needsreboot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798384757,
+        "narHash": "sha256-3eH6TfUoezZfSDQWYoqZnLYRYultidHOsO0sYUGOKwE=",
+        "owner": "pschmitt",
+        "repo": "nixos-needsreboot",
+        "rev": "1c2b21dedb992ddea16eb82ffb86502266335da0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pschmitt",
+        "repo": "nixos-needsreboot",
+        "rev": "1c2b21dedb992ddea16eb82ffb86502266335da0",
         "type": "github"
       }
     },
@@ -650,6 +672,7 @@
         "nix-framework-fingerprint-led-blink": "nix-framework-fingerprint-led-blink",
         "nix-github-actions": "nix-github-actions",
         "nixos-hardware": "nixos-hardware",
+        "nixos-needsreboot": "nixos-needsreboot",
         "nixos-raspberrypi": "nixos-raspberrypi",
         "nixpkgs": "nixpkgs_4",
         "nixvim-config": "nixvim-config",

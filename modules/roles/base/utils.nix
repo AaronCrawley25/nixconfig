@@ -5,7 +5,7 @@
 }:
 {
   flake.nixosModules.base =
-    { pkgs, ... }:
+    { pkgs, lib, ... }:
     let
       oopdate = pkgs.writeShellApplication {
         name = "oopdate";
@@ -16,7 +16,10 @@
 
         text = builtins.readFile ./oopdate.sh;
       };
-
+      nixos-needsreboot = inputs.nixos-needsreboot.packages.${pkgs.system}.default;
+      trim-generations = pkgs.writeShellScriptBin "trim-generations" (
+        builtins.readFile ./trim-generations.sh
+      );
     in
     {
       environment.systemPackages = with pkgs; [
@@ -36,9 +39,9 @@
         tldr
         jq
 
-        (pkgs.writeShellScriptBin "trim-generations" (builtins.readFile ./trim-generations.sh))
-
         oopdate
+        trim-generations
+        nixos-needsreboot
       ];
 
       home = {
@@ -50,6 +53,11 @@
           categories = [ "Utility" ];
           icon = "nix-snowflake";
         };
+      };
+
+      system.activationScripts.nixos-needsreboot = {
+        supportsDryActivation = true;
+        text = ''${lib.getExe nixos-needsreboot} "$systemConfig" || true'';
       };
     };
 }

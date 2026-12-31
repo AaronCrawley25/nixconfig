@@ -42,7 +42,12 @@
     nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/nixos-unstable";
 
     nix-framework-fingerprint-led-blink = {
-      url = "github:sophronesis/nix-framework-fingerprint-led-blink";
+      url = "github:sophronesis/nix-framework-fingerprint-led-blink/ea69f4c06f7d5d32c9bc0e5b84e8b7db2d86f99c";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixos-needsreboot = {
+      url = "github:pschmitt/nixos-needsreboot/1c2b21dedb992ddea16eb82ffb86502266335da0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
