@@ -9,7 +9,7 @@
     {
       services.k3s = {
         enable = true;
-        package = pkgs.k3s_1_36;
+        package = pkgs.k3s_1_37;
 
         extraFlags = [
           "--kube-proxy-arg=\"metrics-bind-address=0.0.0.0\""
