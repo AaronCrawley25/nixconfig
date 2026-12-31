@@ -10,6 +10,7 @@
       self.nixosModules.workstation
       self.nixosModules.homelab
       self.nixosModules.niri
+      self.nixosModules.virtualisation
     ];
   };
 }
