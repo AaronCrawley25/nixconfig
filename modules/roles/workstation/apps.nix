@@ -41,7 +41,17 @@
           settings.SKIP_HOST_UPDATE = true;
         };
 
-        programs.yazi.enable = true;
+        programs.yazi = {
+          enable = true;
+          shellWrapperName = "yy";
+
+          settings = {
+            preview = {
+              max_width = 2500;
+              height = 2500;
+            };
+          };
+        };
       };
     };
 }
