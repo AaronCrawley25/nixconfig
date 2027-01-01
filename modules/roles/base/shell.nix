@@ -80,8 +80,8 @@
             MANPAGER = "sh -c 'col -bx | bat -l man -p --paging=always'"; # Use bat as man pager for syntax highlighting!
             MANROFFOPT = "-c";
             USB = "/run/media/$(whoami)";
-            SUDO_EDITOR = "/usr/bin/nvim";
-            KUBE_EDITOR = "/usr/bin/nvim";
+            SUDO_EDITOR = "nvim";
+            KUBE_EDITOR = "nvim";
           };
 
           initContent = lib.mkOrder 1500 ''
